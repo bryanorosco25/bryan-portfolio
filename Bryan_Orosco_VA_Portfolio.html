@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bryan M. Orosco — Virtual Assistant Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16243A;
+    --paper:#FAF8F3;
+    --card:#FFFFFF;
+    --sage:#4F7A5B;
+    --sage-bg:#E7EFE8;
+    --amber:#C9832B;
+    --amber-bg:#FBECD4;
+    --slate:#6B7686;
+    --line:#E3DDCC;
+    --navy-soft:#2F4964;
+    --navy-bg:#EAEFF3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* ===== Top App Bar ===== */
+  .appbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,248,243,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .appbar-inner{
+    max-width:1040px;margin:0 auto;padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Fraunces',serif;font-weight:600;font-size:17px;
+  }
+  .brand-dot{
+    width:9px;height:9px;border-radius:2px;background:var(--sage);
+    box-shadow:0 0 0 3px var(--sage-bg);
+  }
+  nav{display:flex;gap:4px;}
+  nav a{
+    font-size:13px;font-weight:500;color:var(--slate);
+    padding:8px 12px;border-radius:6px;letter-spacing:.01em;
+    transition:background .15s,color .15s;
+  }
+  nav a:hover{background:var(--navy-bg);color:var(--navy-soft);}
+  @media(max-width:640px){ nav{display:none;} }
+
+  /* ===== Hero ===== */
+  .hero{max-width:1040px;margin:0 auto;padding:88px 28px 64px;}
+  .status-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 14px;border-radius:100px;
+    background:var(--sage-bg);color:var(--sage);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;
+    letter-spacing:.03em;margin-bottom:28px;
+  }
+  .status-pill::before{
+    content:'';width:7px;height:7px;border-radius:50%;background:var(--sage);
+    box-shadow:0 0 0 3px rgba(79,122,91,0.18);
+  }
+  .hero h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(40px,7vw,68px);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    max-width:850px;
+  }
+  .hero h1 em{font-style:italic;font-weight:500;color:var(--navy-soft);}
+  .hero-sub{
+    margin-top:22px;font-size:18px;line-height:1.6;color:var(--slate);
+    max-width:560px;
+  }
+  .hero-meta{
+    margin-top:36px;display:flex;flex-wrap:wrap;gap:10px;
+  }
+  .meta-chip{
+    display:flex;align-items:center;gap:8px;
+    padding:9px 14px;background:var(--card);border:1px solid var(--line);
+    border-radius:9px;font-size:13px;color:var(--ink);
+  }
+  .meta-chip svg{width:14px;height:14px;flex-shrink:0;color:var(--navy-soft);}
+
+  /* ===== Section shell ===== */
+  section{max-width:1040px;margin:0 auto;padding:56px 28px;}
+  .section-head{
+    display:flex;align-items:baseline;gap:14px;margin-bottom:34px;
+    border-bottom:1px solid var(--line);padding-bottom:18px;
+  }
+  .check{
+    width:22px;height:22px;border-radius:6px;background:var(--ink);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .check svg{width:12px;height:12px;color:var(--paper);}
+  .section-head .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--slate);
+    letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px;
+  }
+  .section-head h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:26px;
+  }
+
+  /* ===== About ===== */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start;}
+  @media(max-width:720px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{font-size:16px;line-height:1.75;color:#39424F;}
+  .about-grid p + p{margin-top:14px;}
+  .fact-card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:20px 22px;
+  }
+  .fact-row{display:flex;justify-content:space-between;padding:10px 0;
+    border-bottom:1px dashed var(--line);font-size:13.5px;}
+  .fact-row:last-child{border-bottom:none;}
+  .fact-row span:first-child{color:var(--slate);}
+  .fact-row span:last-child{font-weight:600;text-align:right;}
+
+  /* ===== Toolkit ===== */
+  .toolkit-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media(max-width:760px){.toolkit-groups{grid-template-columns:1fr;}}
+  .toolkit-card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:22px;
+  }
+  .toolkit-card h3{
+    font-size:12px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;
+    letter-spacing:.06em;color:var(--amber);margin-bottom:16px;
+  }
+  .chip-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:12.5px;padding:6px 11px;border-radius:7px;
+    background:var(--navy-bg);color:var(--navy-soft);font-weight:500;
+  }
+
+  /* ===== Sample work — app window mocks ===== */
+  .work-note{
+    background:var(--amber-bg);border:1px solid #EBD3A2;color:#7A5720;
+    font-size:13.5px;padding:12px 16px;border-radius:10px;margin-bottom:32px;
+    line-height:1.55;
+  }
+  .work-grid{display:grid;grid-template-columns:1fr;gap:28px;}
+  .window{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    overflow:hidden;box-shadow:0 1px 2px rgba(22,36,58,0.04);
+  }
+  .window-bar{
+    display:flex;align-items:center;gap:8px;padding:11px 14px;
+    background:#F1EEE4;border-bottom:1px solid var(--line);
+  }
+  .dot{width:9px;height:9px;border-radius:50%;}
+  .dot.r{background:#E28B82;} .dot.y{background:#EFC275;} .dot.g{background:#8FBB8F;}
+  .window-title{
+    margin-left:8px;font-size:12px;color:var(--slate);font-family:'IBM Plex Mono',monospace;
+  }
+  .window-body{padding:22px 24px;}
+  .work-tag{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;
+    letter-spacing:.05em;text-transform:uppercase;color:var(--sage);
+    background:var(--sage-bg);padding:4px 9px;border-radius:5px;margin-bottom:12px;
+  }
+  .window h4{font-family:'Fraunces',serif;font-size:19px;font-weight:600;margin-bottom:6px;}
+  .window p.desc{font-size:14px;color:var(--slate);line-height:1.6;margin-bottom:18px;max-width:560px;}
+
+  /* mock: inbox */
+  .mail-row{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px;}
+  .mail-row:first-of-type{border-top:none;}
+  .mail-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;
+    padding:3px 7px;border-radius:4px;font-weight:600;flex-shrink:0;width:64px;text-align:center;}
+  .mail-label.client{background:var(--navy-bg);color:var(--navy-soft);}
+  .mail-label.urgent{background:#FBE3E1;color:#A64E45;}
+  .mail-label.done{background:var(--sage-bg);color:var(--sage);}
+  .mail-from{font-weight:600;width:130px;flex-shrink:0;}
+  .mail-subj{color:#39424F;flex:1;}
+  .mail-time{color:var(--slate);font-size:12px;flex-shrink:0;}
+
+  /* mock: calendar */
+  .cal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+  .cal-day{border:1px solid var(--line);border-radius:8px;padding:10px;min-height:108px;}
+  .cal-day .d{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--slate);margin-bottom:8px;}
+  .cal-ev{font-size:11.5px;padding:5px 7px;border-radius:5px;margin-bottom:5px;font-weight:500;line-height:1.3;}
+  .cal-ev.a{background:var(--navy-bg);color:var(--navy-soft);}
+  .cal-ev.b{background:var(--amber-bg);color:#8A611F;}
+  .cal-ev.c{background:var(--sage-bg);color:var(--sage);}
+  @media(max-width:720px){.cal-grid{grid-template-columns:repeat(2,1fr);} .cal-day:nth-child(n+3){display:none;}}
+
+  /* mock: spreadsheet */
+  table.sheet{width:100%;border-collapse:collapse;font-size:13px;}
+  table.sheet th{
+    text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;
+    color:var(--slate);padding:8px 10px;background:#F5F2E9;letter-spacing:.03em;
+  }
+  table.sheet td{padding:9px 10px;border-top:1px solid var(--line);}
+  .status-badge{font-size:11px;padding:3px 9px;border-radius:100px;font-weight:600;}
+  .status-badge.ok{background:var(--sage-bg);color:var(--sage);}
+  .status-badge.pending{background:var(--amber-bg);color:#8A611F;}
+
+  /* ===== Trainings timeline ===== */
+  .timeline{border-left:2px solid var(--line);padding-left:26px;display:flex;flex-direction:column;gap:26px;}
+  .t-item{position:relative;}
+  .t-item::before{
+    content:'';position:absolute;left:-32.5px;top:4px;width:11px;height:11px;
+    border-radius:50%;background:var(--paper);border:2px solid var(--navy-soft);
+  }
+  .t-item .date{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--slate);margin-bottom:4px;}
+  .t-item h4{font-size:15.5px;font-weight:600;margin-bottom:3px;}
+  .t-item p{font-size:13.5px;color:var(--slate);line-height:1.55;}
+
+  /* ===== Education ===== */
+  .edu-list{display:flex;flex-direction:column;}
+  .edu-row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:15px 0;border-top:1px solid var(--line);
+  }
+  .edu-row:first-child{border-top:none;}
+  .edu-row .school{font-weight:600;font-size:14.5px;}
+  .edu-row .level{font-size:12.5px;color:var(--slate);margin-top:2px;}
+  .edu-row .yrs{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--slate);flex-shrink:0;}
+
+  /* ===== References ===== */
+  .ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:640px){.ref-grid{grid-template-columns:1fr;}}
+  .ref-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;}
+  .ref-card h4{font-size:15px;font-weight:600;margin-bottom:3px;}
+  .ref-card .role{font-size:12.5px;color:var(--slate);margin-bottom:12px;}
+  .ref-line{font-size:12.5px;color:#39424F;display:flex;gap:7px;align-items:center;margin-top:4px;}
+  .ref-line svg{width:12px;height:12px;color:var(--slate);flex-shrink:0;}
+
+  /* ===== Footer / Contact ===== */
+  footer{background:var(--ink);color:var(--paper);margin-top:40px;}
+  .footer-inner{max-width:1040px;margin:0 auto;padding:64px 28px 40px;}
+  footer h2{font-family:'Fraunces',serif;font-size:clamp(30px,5vw,42px);font-weight:600;max-width:600px;line-height:1.1;}
+  footer .sub{color:#9CA9BB;margin-top:14px;font-size:15px;max-width:480px;line-height:1.6;}
+  .contact-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;}
+  .contact-btn{
+    display:flex;align-items:center;gap:9px;
+    background:#22304A;padding:12px 18px;border-radius:9px;
+    font-size:13.5px;font-weight:500;border:1px solid #33456A;
+  }
+  .contact-btn svg{width:15px;height:15px;color:var(--amber);}
+  .foot-bottom{
+    margin-top:56px;padding-top:22px;border-top:1px solid #2A3A54;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-size:12px;color:#7E8AA0;font-family:'IBM Plex Mono',monospace;
+  }
+</style>
+</head>
+<body>
+
+  <div class="appbar">
+    <div class="appbar-inner">
+      <div class="brand"><span class="brand-dot"></span>Bryan Orosco</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#work">Sample Work</a>
+        <a href="#trainings">Trainings</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="status-pill">Open to Virtual Assistant work</div>
+    <h1>Reliable support,<br><em>organized</em> from inbox to<br>calendar to spreadsheet.</h1>
+    <p class="hero-sub">I'm Bryan — an IT undergraduate building a career as a Virtual Assistant. I keep inboxes clear, schedules on track, and files where they belong, so clients can focus on what only they can do.</p>
+    <div class="hero-meta">
+      <div class="meta-chip"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h2.28a1 1 0 01.99.86l.51 3.32a1 1 0 01-.53 1.03l-1.42.71a12 12 0 006.36 6.36l.71-1.42a1 1 0 011.03-.53l3.32.51a1 1 0 01.86.99V19a2 2 0 01-2 2h-1C8.16 21 3 15.84 3 9V5z"/></svg>0920 220 8269</div>
+      <div class="meta-chip"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>oroscobryan00420@gmail.com</div>
+      <div class="meta-chip"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-11.5a7 7 0 10-14 0C5 14.5 12 21 12 21z"/><circle cx="12" cy="9" r="2.5"/></svg>Calamba City, Philippines</div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="section-head">
+      <div class="check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+      <div><span class="eyebrow">Overview</span><h2>About</h2></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm currently finishing my BSIT degree at St. Vincent College of Cabuyao, where I've built a solid base in computer systems, software tools, and troubleshooting. Alongside my studies, I'm training myself in the skills that make a great Virtual Assistant: clear communication, careful organization, and comfort with the everyday tools clients rely on.</p>
+        <p>I'm a fast learner who's reliable and detail-oriented — the sample work below shows how I approach common VA tasks like inbox management, scheduling, and data organization.</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-row"><span>Status</span><span>Undergraduate, open to work</span></div>
+        <div class="fact-row"><span>Based in</span><span>Calamba City, PH</span></div>
+        <div class="fact-row"><span>Focus areas</span><span>Admin · Comms · Data entry</span></div>
+        <div class="fact-row"><span>Availability</span><span>Remote, flexible hours</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="toolkit">
+    <div class="section-head">
+      <div class="check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+      <div><span class="eyebrow">Skills</span><h2>Toolkit</h2></div>
+    </div>
+    <div class="toolkit-groups">
+      <div class="toolkit-card">
+        <h3>Admin &amp; Organization</h3>
+        <div class="chip-list">
+          <span class="chip">Email management</span>
+          <span class="chip">Calendar scheduling</span>
+          <span class="chip">Data entry</span>
+          <span class="chip">File organization</span>
+        </div>
+      </div>
+      <div class="toolkit-card">
+        <h3>Software &amp; Tools</h3>
+        <div class="chip-list">
+          <span class="chip">MS Word</span>
+          <span class="chip">MS Excel</span>
+          <span class="chip">MS PowerPoint</span>
+          <span class="chip">Google Workspace</span>
+        </div>
+      </div>
+      <div class="toolkit-card">
+        <h3>Working Style</h3>
+        <div class="chip-list">
+          <span class="chip">Clear communication</span>
+          <span class="chip">Time management</span>
+          <span class="chip">Problem-solving</span>
+          <span class="chip">Basic tech troubleshooting</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-head">
+      <div class="check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+      <div><span class="eyebrow">Portfolio</span><h2>Sample Work</h2></div>
+    </div>
+    <div class="work-note">These are practice samples I built to demonstrate how I'd handle common VA tasks — not deliverables from a paid client yet. Happy to complete a short trial task for you directly.</div>
+
+    <div class="work-grid">
+
+      <div class="window">
+        <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">inbox — practice sample</span></div>
+        <div class="window-body">
+          <span class="work-tag">Email Management</span>
+          <h4>Sorted &amp; labeled client inbox</h4>
+          <p class="desc">A mock inbox triaged by priority — client requests flagged, routine mail cleared, urgent items surfaced first.</p>
+          <div class="mail-row"><span class="mail-label urgent">Urgent</span><span class="mail-from">R. Santos</span><span class="mail-subj">Reschedule tomorrow's 10am call</span><span class="mail-time">9:14 AM</span></div>
+          <div class="mail-row"><span class="mail-label client">Client</span><span class="mail-from">Northgate Co.</span><span class="mail-subj">Invoice #0231 — confirmation needed</span><span class="mail-time">8:47 AM</span></div>
+          <div class="mail-row"><span class="mail-label done">Done</span><span class="mail-from">M. Reyes</span><span class="mail-subj">Weekly report — filed &amp; archived</span><span class="mail-time">Yesterday</span></div>
+          <div class="mail-row"><span class="mail-label client">Client</span><span class="mail-from">J. Dela Cruz</span><span class="mail-subj">Follow-up on quotation request</span><span class="mail-time">Yesterday</span></div>
+        </div>
+      </div>
+
+      <div class="window">
+        <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">calendar — practice sample</span></div>
+        <div class="window-body">
+          <span class="work-tag">Scheduling</span>
+          <h4>Weekly meeting calendar</h4>
+          <p class="desc">A sample week laid out to avoid overlaps, with buffer time built in between calls.</p>
+          <div class="cal-grid">
+            <div class="cal-day"><div class="d">MON</div><div class="cal-ev a">9:00 Team sync</div><div class="cal-ev c">2:00 Content review</div></div>
+            <div class="cal-day"><div class="d">TUE</div><div class="cal-ev b">10:00 Client call</div></div>
+            <div class="cal-day"><div class="d">WED</div><div class="cal-ev a">9:30 Vendor check-in</div><div class="cal-ev c">1:00 Report prep</div></div>
+            <div class="cal-day"><div class="d">THU</div><div class="cal-ev b">11:00 Client call</div><div class="cal-ev a">3:00 Team sync</div></div>
+            <div class="cal-day"><div class="d">FRI</div><div class="cal-ev c">10:00 Week wrap-up</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="window">
+        <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">tracker.xlsx — practice sample</span></div>
+        <div class="window-body">
+          <span class="work-tag">Data Entry &amp; Tracking</span>
+          <h4>Task &amp; follow-up tracker</h4>
+          <p class="desc">A simple tracker format for keeping tasks, owners, and deadlines visible at a glance.</p>
+          <table class="sheet">
+            <tr><th>Task</th><th>Owner</th><th>Due</th><th>Status</th></tr>
+            <tr><td>Send Q3 invoice batch</td><td>Bryan</td><td>Jul 28</td><td><span class="status-badge ok">Done</span></td></tr>
+            <tr><td>Confirm vendor meeting</td><td>Bryan</td><td>Jul 30</td><td><span class="status-badge ok">Done</span></td></tr>
+            <tr><td>Update client contact sheet</td><td>Bryan</td><td>Aug 1</td><td><span class="status-badge pending">In progress</span></td></tr>
+            <tr><td>Draft weekly summary</td><td>Bryan</td><td>Aug 2</td><td><span class="status-badge pending">Pending</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="trainings">
+    <div class="section-head">
+      <div class="check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+      <div><span class="eyebrow">Growth</span><h2>Trainings &amp; Activities</h2></div>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="date">JULY 30, 2025</div>
+        <h4>Exploring Essential Linux Tools for Cybersecurity</h4>
+        <p>Online session via Google Meet, organized by Ethel Programming Computer Services.</p>
+      </div>
+      <div class="t-item">
+        <div class="date">NOVEMBER 22, 2022</div>
+        <h4>UNESCO-APCEIU Young Changemakers Forum</h4>
+        <p>8th Youth Leadership Workshop on Global Citizenship Education (GCED).</p>
+      </div>
+      <div class="t-item">
+        <div class="date">DECEMBER 13, 2022</div>
+        <h4>SEAMEO Youth Voices Webinar</h4>
+        <p>"Listening to the Youth, Reimagining the World."</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head">
+      <div class="check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+      <div><span class="eyebrow">Background</span><h2>Education</h2></div>
+    </div>
+    <div class="edu-list">
+      <div class="edu-row"><div><div class="school">St. Vincent College of Cabuyao</div><div class="level">BS Information Technology — currently enrolled</div></div><div class="yrs">2023 – Present</div></div>
+      <div class="edu-row"><div><div class="school">Majada In Integrated School</div><div class="level">Senior High School</div></div><div class="yrs">2021 – 2023</div></div>
+      <div class="edu-row"><div><div class="school">Majada In Integrated School</div><div class="level">Junior High School</div></div><div class="yrs">2016 – 2020</div></div>
+      <div class="edu-row"><div><div class="school">Majada In Elementary School</div><div class="level">Elementary</div></div><div class="yrs">2009 – 2016</div></div>
+    </div>
+  </section>
+
+  <section id="references">
+    <div class="section-head">
+      <div class="check"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+      <div><span class="eyebrow">Vouched for</span><h2>Character References</h2></div>
+    </div>
+    <div class="ref-grid">
+      <div class="ref-card">
+        <h4>Allyson Mae V. Sison</h4>
+        <div class="role">Impex Staff, Kohwa Philippines Inc.</div>
+        <div class="ref-line"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h2.28a1 1 0 01.99.86l.51 3.32a1 1 0 01-.53 1.03l-1.42.71a12 12 0 006.36 6.36l.71-1.42a1 1 0 011.03-.53l3.32.51a1 1 0 01.86.99V19a2 2 0 01-2 2h-1C8.16 21 3 15.84 3 9V5z"/></svg>0985-480-1348</div>
+        <div class="ref-line"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>allysonmaesison@gmail.com</div>
+      </div>
+      <div class="ref-card">
+        <h4>Rizza Mae S. Aguila</h4>
+        <div class="role">After-sales Service &amp; Marine Division</div>
+        <div class="ref-line"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h2.28a1 1 0 01.99.86l.51 3.32a1 1 0 01-.53 1.03l-1.42.71a12 12 0 006.36 6.36l.71-1.42a1 1 0 011.03-.53l3.32.51a1 1 0 01.86.99V19a2 2 0 01-2 2h-1C8.16 21 3 15.84 3 9V5z"/></svg>0917-815-5616</div>
+        <div class="ref-line"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>sisonrizzamae@gmail.com</div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-inner">
+      <h2>Let's get your inbox to zero.</h2>
+      <p class="sub">Open to internships, part-time, and trial VA tasks. I reply fast and follow through.</p>
+      <div class="contact-row">
+        <a class="contact-btn" href="mailto:oroscobryan00420@gmail.com"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>oroscobryan00420@gmail.com</a>
+        <a class="contact-btn" href="tel:+639202208269"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h2.28a1 1 0 01.99.86l.51 3.32a1 1 0 01-.53 1.03l-1.42.71a12 12 0 006.36 6.36l.71-1.42a1 1 0 011.03-.53l3.32.51a1 1 0 01.86.99V19a2 2 0 01-2 2h-1C8.16 21 3 15.84 3 9V5z"/></svg>0920 220 8269</a>
+      </div>
+      <div class="foot-bottom">
+        <span>BRYAN M. OROSCO — VA PORTFOLIO</span>
+        <span>CALAMBA CITY, PHILIPPINES</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
